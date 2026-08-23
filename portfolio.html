@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Abdullah Moayed — Data Analyst & AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f9f9f7;
+    --surface: #ffffff;
+    --border: #e8e8e4;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #1a1a1a;
+    --accent-light: #f0f0ec;
+    --tag-bg: #f0f0ec;
+    --tag-text: #3a3a3a;
+    --rule: #d8d8d4;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(249,249,247,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 58px;
+  }
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 6rem 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  /* ── HERO ── */
+  #hero {
+    padding-top: 9rem;
+    padding-bottom: 6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 4.8rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .hero-name span {
+    display: block;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.55em;
+    letter-spacing: -0.01em;
+    margin-top: 0.3rem;
+  }
+  .hero-bio {
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-bottom: 2.5rem;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.65rem 1.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--text);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #333; }
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--text); }
+
+  /* ── SECTION HEADERS ── */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-group h4 {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-list { display: flex; flex-direction: column; gap: 1.5px; }
+  .project-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.6rem 1.8rem;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .project-item:hover {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    transform: translateY(-2px);
+  }
+  .project-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.6rem; gap: 1rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .project-link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+  }
+  .project-link:hover { color: var(--text); border-color: var(--text); }
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem;
+  }
+  .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 2.5rem; }
+  .exp-item {}
+  .exp-meta {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 0.2rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .exp-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    color: var(--text);
+  }
+  .exp-period {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .exp-company {
+    font-size: 0.83rem;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1.1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--rule);
+    font-size: 0.8rem;
+  }
+
+  /* ── CERTIFICATIONS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem 1.4rem;
+    transition: box-shadow 0.2s;
+  }
+  .cert-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+  .cert-issuer {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .cert-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .cert-date {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  .contact-info p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.75;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.6rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .contact-link:hover { color: var(--muted); }
+  .contact-link-icon {
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--tag-bg);
+    border-radius: 3px;
+    font-size: 0.7rem;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 0.9rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+  .form-group label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-group input,
+  .form-group textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--text); }
+  .form-group textarea { min-height: 120px; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2.5rem 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* margin between project cards */
+  .projects-list { gap: 1rem; }
+  .exp-list .exp-item + .exp-item { padding-top: 2.5rem; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">Abdullah Moayed</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="container">
+  <section id="hero">
+    <p class="hero-eyebrow">Baghdad, Iraq · Open to Remote & Relocation</p>
+    <h1 class="hero-name">
+      Abdullah<br>Moayed
+      <span>Data Analyst &amp; AI Developer</span>
+    </h1>
+    <p class="hero-bio">
+      I turn unstructured data into decisions that matter through Python ETL pipelines, 
+      advanced Excel models, and production RAG systems that actually get used. 
+      BSc in Business Informatics. Currently building AI agents and data infrastructure 
+      for clients in the Gulf and beyond.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Skills</p>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h4>Python</h4>
+        <div class="skill-tags">
+          <span class="tag">pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">regex</span>
+          <span class="tag">Streamlit</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>AI / RAG</h4>
+        <div class="skill-tags">
+          <span class="tag">LangChain</span>
+          <span class="tag">ChromaDB</span>
+          <span class="tag">DeepSeek</span>
+          <span class="tag">Meta AI</span>
+          <span class="tag">n8n</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Excel</h4>
+        <div class="skill-tags">
+          <span class="tag">Pivot Tables</span>
+          <span class="tag">What-If Analysis</span>
+          <span class="tag">FORECAST.ETS</span>
+          <span class="tag">Scenario Manager</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Data</h4>
+        <div class="skill-tags">
+          <span class="tag">SQL</span>
+          <span class="tag">ETL Pipelines</span>
+          <span class="tag">Data Cleaning</span>
+          <span class="tag">Power BI</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Languages</h4>
+        <div class="skill-tags">
+          <span class="tag">Arabic (Native)</span>
+          <span class="tag">English (C2)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Projects</p>
+    <div class="projects-list">
+
+      <div class="project-item">
+        <div class="project-header">
+          <div class="project-title">Resume Intelligence AI</div>
+          <a href="https://github.com/Danger2765/Resume-Intel" target="_blank" class="project-link">GitHub ↗</a>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">LangChain</span>
+          <span class="tag">ChromaDB</span><span class="tag">DeepSeek</span>
+          <span class="tag">Streamlit</span>
+        </div>
+        <p class="project-desc">
+          Multi-mode resume analysis tool single candidate Q&amp;A via RAG and side-by-side 
+          comparison of up to 6 candidates. Includes semantic search over PDF documents, 
+          prompt injection protection, and a custom card-based UI. Built end-to-end independently.
+        </p>
+      </div>
+
+
+
+      <div class="project-item">
+        <div class="project-header">
+          <div class="project-title">Automated ETL Pipeline</div>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">pandas</span>
+          <span class="tag">regex</span><span class="tag">Excel</span>
+        </div>
+        <p class="project-desc">
+          Automated multi-source data cleaning pipeline handling multi-thousand-row datasets with 
+          string normalization, deduplication, date reformatting, and missing-value imputation. 
+          Output fed into dynamic Pivot Table reporting models with custom Calculated Fields 
+          and timeline slicers.
+        </p>
+      </div>
+
+      <div class="project-item">
+        <div class="project-header">
+          <div class="project-title">AI Customer Agent - AlRaed</div>
+          <span style="font-size:0.75rem;color:var(--muted);font-weight:500;">Client Work · Remote</span>
+        </div>
+        <div class="project-stack">
+          <span class="tag">Meta AI</span><span class="tag">AI Agents</span>
+          <span class="tag">Workflow Automation</span>
+        </div>
+        <p class="project-desc">
+          Designed and deployed an AI agent for a UAE-based company that automates 
+          customer support and internal business workflows end-to-end handling real 
+          customer queries without human intervention.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <p class="section-label">Experience</p>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-title">Agentic AI Developer</span>
+          <span class="exp-period">May 2026 – Aug 2026</span>
+        </div>
+        <div class="exp-company">AlRaed · Contract · Remote (Dubai, UAE)</div>
+        <ul class="exp-bullets">
+          <li>Designed and deployed an AI agent using Meta AI to automate customer support and internal business workflows for a UAE client.</li>
+          <li>Built conversational logic handling real customer queries end-to-end without human intervention.</li>
+          <li>Delivered fully remotely scoped, built, and shipped independently from Baghdad.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-title">Delivery Operations</span>
+          <span class="exp-period">Jun 2024 – Jun 2026</span>
+        </div>
+        <div class="exp-company">Talabat · Baghdad, Iraq</div>
+        <ul class="exp-bullets">
+          <li>Managed high-volume delivery operations during high-pressure night shifts (17:00–04:30), maintaining 100% adherence to strict timing KPIs.</li>
+          <li>Coordinated real-time logistics and troubleshooting to maintain high customer satisfaction ratings.</li>
+          <li>Applied result-oriented mindset to consistently meet and exceed delivery productivity targets.</li>
+        </ul>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <span class="exp-title">Operations Officer</span>
+          <span class="exp-period">Dec 2023 – Apr 2024</span>
+        </div>
+        <div class="exp-company">SWITCH® · Baghdad, Iraq</div>
+        <ul class="exp-bullets">
+          <li>Managed daily operations across departments, monitored KPIs, and drove data-informed decision-making.</li>
+          <li>Identified process bottlenecks and implemented workflow improvements that reduced operational friction.</li>
+          <li>Led staff training initiatives and maintained compliance with standard operating procedures.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <p class="section-label">Certifications</p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-issuer">DataCamp</div>
+        <div class="cert-name">Data Analysis in Excel</div>
+        <div class="cert-date">Aug 2026 · 3 hrs</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">DataCamp</div>
+        <div class="cert-name">Data Preparation in Excel</div>
+        <div class="cert-date">Aug 2026 · 3 hrs</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">DataCamp</div>
+        <div class="cert-name">Introduction to Excel</div>
+        <div class="cert-date">Aug 2026 · 4 hrs</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">DataCamp</div>
+        <div class="cert-name">Data Manipulation with pandas</div>
+        <div class="cert-date">Jul 2026 · 4 hrs</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">DataCamp</div>
+        <div class="cert-name">Intermediate Python</div>
+        <div class="cert-date">Dec 2024 · 4 hrs</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">EF SET</div>
+        <div class="cert-name">English Certificate — C2 Proficient</div>
+        <div class="cert-date">Apr 2026 · Score 77/100</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-issuer">UOITC</div>
+        <div class="cert-name">BSc Business Informatics</div>
+        <div class="cert-date">Graduated 2022/2023</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Contact</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>
+          Open to data analyst roles, AI/Python developer positions, 
+          and freelance projects remote or relocation to the Gulf, 
+          Europe, or anywhere the work is serious.
+        </p>
+        <div class="contact-links">
+          <a href="mailto:Abdmanme2765@gmail.com" class="contact-link">
+            <span class="contact-link-icon">@</span>
+            Abdmanme2765@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/abdmanme" target="_blank" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            linkedin.com/in/abdmanme
+          </a>
+          <a href="https://github.com/Danger2765" target="_blank" class="contact-link">
+            <span class="contact-link-icon">gh</span>
+            github.com/Danger2765
+          </a>
+          <a href="tel:+9647804375371" class="contact-link">
+            <span class="contact-link-icon">☎</span>
+            +964 780 437 5371
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    Abdullah Moayed · Baghdad, Iraq · Built with intention.
+  </div>
+</footer>
+
+</body>
+</html>
